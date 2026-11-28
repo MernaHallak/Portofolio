@@ -62,8 +62,8 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-canvas shadow-sm">
-      <div className="mx-auto flex h-[68px] w-full max-w-[1600px] items-center justify-between px-5 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex h-[68px] w-full min-w-0 max-w-[1600px] items-center justify-between px-5 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-3">
           <button
             ref={menuButtonRef}
             type="button"
@@ -78,7 +78,7 @@ export function SiteHeader() {
           <Link
             href="/#hero"
             onClick={(event) => scrollToSection(event, 'hero')}
-            className="rounded-sm text-lg font-extrabold tracking-tight sm:text-xl"
+            className="min-w-0 truncate rounded-sm text-lg font-extrabold tracking-tight sm:text-xl"
           >
             Merna
           </Link>

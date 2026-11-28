@@ -4,8 +4,8 @@ import { SkillCloud } from './SkillCloud';
 export function AboutSection() {
   return (
     <section id="about" className="section">
-      <div className="grid items-start gap-y-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-x-16 lg:gap-y-10">
-        <div className="order-1 lg:col-start-2">
+      <div className="grid min-w-0 items-start gap-y-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-x-16 lg:gap-y-10">
+        <div className="order-1 min-w-0 lg:col-start-2">
           <p className="section-kicker">About</p>
           <h2 className="section-title mt-3 lg:max-w-[23ch]">
             Frontend work grounded in practical delivery
@@ -13,11 +13,11 @@ export function AboutSection() {
           <p className="section-subtitle mt-5 max-w-3xl">{site.about.description}</p>
         </div>
 
-        <div className="order-2 mx-auto w-full max-w-md lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center lg:sticky lg:top-28">
+        <div className="order-2 mx-auto w-full min-w-0 max-w-md lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-center lg:sticky lg:top-28">
           <SkillCloud />
         </div>
 
-        <div className="order-3 border-t border-line pt-8 lg:col-start-2">
+        <div className="order-3 min-w-0 border-t border-line pt-8 lg:col-start-2">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="section-kicker">Skills</p>

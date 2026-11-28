@@ -4,8 +4,8 @@ export function ExperienceSection() {
   return (
     <section id="education" className="border-y border-line bg-surface">
       <div className="section">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
+        <div className="grid min-w-0 gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div className="min-w-0">
             <p className="section-kicker">Experience &amp; education</p>
             <h2 className="section-title mt-3">Professional growth, built through practice</h2>
             <p className="section-subtitle mt-5 max-w-xl">
@@ -17,7 +17,7 @@ export function ExperienceSection() {
             </p>
           </div>
 
-          <ol className="relative border-l border-strongLine">
+          <ol className="relative min-w-0 border-l border-strongLine">
             {site.experience.items.map((item, index) => (
               <li
                 key={`${item.title}-${item.organization}`}
@@ -39,11 +39,11 @@ export function ExperienceSection() {
                   }
                 >
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-sm font-bold uppercase tracking-[0.1em] text-accent">
                         {item.organization}
                       </p>
-                      <h3 className="mt-1 text-xl font-extrabold leading-snug sm:text-2xl">
+                      <h3 className="mt-1 break-words text-xl font-extrabold leading-snug sm:text-2xl">
                         {item.title}
                       </h3>
                     </div>
@@ -53,7 +53,7 @@ export function ExperienceSection() {
                     {item.highlights.map((highlight) => (
                       <li key={highlight} className="flex gap-3 leading-7">
                         <span className="mt-3 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                        <span>{highlight}</span>
+                        <span className="min-w-0 break-words">{highlight}</span>
                       </li>
                     ))}
                   </ul>

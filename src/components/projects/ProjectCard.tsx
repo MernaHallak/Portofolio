@@ -7,9 +7,10 @@ import { getGitHubLinkLabel, normalizeExternalUrl } from '../../lib/urls';
 export function ProjectCard({ project }: { project: Project }) {
   const coverImage = project.images?.[0];
   const metadata = [project.year ?? project.date, project.status].filter(Boolean);
+  const cardTechnologies = project.tags ?? project.tools?.slice(0, 4);
 
   return (
-    <article className="group card flex h-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-strongLine hover:shadow-lift">
+    <article className="group card flex h-full min-w-0 max-w-full flex-col overflow-hidden transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-strongLine hover:shadow-lift">
       {coverImage ? (
         <Link
           href={`/project/${project.slug}`}
@@ -26,7 +27,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </Link>
       ) : null}
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-6">
         {metadata.length > 0 ? (
           <p className="text-sm font-bold text-muted">{metadata.join(' · ')}</p>
         ) : null}
@@ -40,16 +41,16 @@ export function ProjectCard({ project }: { project: Project }) {
         </h3>
 
         {project.description ? (
-          <p className="mt-3 line-clamp-3 leading-7 text-muted">
+          <p className="mt-3 break-words line-clamp-3 leading-7 text-muted">
             {project.description.split('\n')[0]}
           </p>
         ) : project.summary ? (
           <p className="mt-3 leading-7 text-muted">{project.summary}</p>
         ) : null}
 
-        {project.tools?.length ? (
-          <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${project.title} tools`}>
-            {project.tools.slice(0, 4).map((tool) => (
+        {cardTechnologies?.length ? (
+          <ul className="mt-5 flex min-w-0 flex-wrap gap-2" aria-label={`${project.title} tools`}>
+            {cardTechnologies.map((tool) => (
               <li key={tool} className="meta-pill">
                 {tool}
               </li>

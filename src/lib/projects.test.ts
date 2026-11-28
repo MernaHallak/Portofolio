@@ -57,9 +57,20 @@ describe('project catalog', () => {
       'edujar',
       'products',
     ]);
-    expect(getProjects().map((project) => project.slug)).toEqual(['schs', 'portfolio']);
-    expect(getFeaturedProjects().map((project) => project.slug)).toEqual(['schs', 'portfolio']);
-    expect(getRelatedProjects('schs').map((project) => project.slug)).toEqual(['portfolio']);
+    expect(getProjects().map((project) => project.slug)).toEqual([
+      'dubai-group-store',
+      'schs',
+      'portfolio',
+    ]);
+    expect(getFeaturedProjects().map((project) => project.slug)).toEqual([
+      'dubai-group-store',
+      'schs',
+      'portfolio',
+    ]);
+    expect(getRelatedProjects('dubai-group-store').map((project) => project.slug)).toEqual([
+      'schs',
+      'portfolio',
+    ]);
 
     archivedProjects.forEach((project) => {
       expect(getProjects()).not.toContainEqual(project);
@@ -68,7 +79,27 @@ describe('project catalog', () => {
     });
   });
 
-  it('includes SCHS as the first public project with its complete gallery', () => {
+  it('includes Dubai Group Store as the first public project with its complete gallery', () => {
+    const dubaiGroupStore = getProjectBySlug('dubai-group-store');
+
+    expect(dubaiGroupStore).toMatchObject({
+      title: 'Dubai Group Store',
+      category: 'Laptop Storefront',
+      platform: 'Responsive Web Application',
+      language: 'Arabic (RTL)',
+      liveUrl: 'https://www.dubai-group.net/',
+    });
+    expect(dubaiGroupStore?.githubUrl).toBeUndefined();
+    expect(dubaiGroupStore?.date).toBeUndefined();
+    expect(dubaiGroupStore?.images?.map((image) => image.src)).toEqual([
+      '/images/projects/dubai-group-store/dubai-homepage.png',
+      '/images/projects/dubai-group-store/dubai-product-details.png',
+      '/images/projects/dubai-group-store/dubai-admin-product-editor.png',
+      '/images/projects/dubai-group-store/dubai-admin-settings.png',
+    ]);
+  });
+
+  it('keeps SCHS as the second public project with its complete gallery', () => {
     const schs = getProjectBySlug('schs');
 
     expect(schs).toMatchObject({

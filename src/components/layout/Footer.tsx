@@ -18,9 +18,9 @@ export function Footer() {
 
   return (
     <footer className="border-t border-line bg-surface text-ink">
-      <div className="mx-auto w-full max-w-[1600px] px-5 py-10 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
-          <div>
+      <div className="mx-auto w-full min-w-0 max-w-[1600px] px-5 py-10 sm:px-6 lg:px-8">
+        <div className="grid min-w-0 gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div className="min-w-0">
             <p className="text-xl font-extrabold tracking-tight">
               Merna Hallak<span className="text-accent">.</span>
             </p>
@@ -40,7 +40,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-3">
               {professionalLinks.map((link) => {
                 const Icon = socialIcons[link.kind];
@@ -58,7 +58,7 @@ export function Footer() {
                 );
               })}
             </div>
-            <div className="mt-4 flex gap-4 text-sm text-muted">
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
               {secondaryLinks.map((link) => (
                 <a
                   key={link.kind}

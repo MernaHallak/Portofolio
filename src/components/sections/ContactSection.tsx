@@ -128,8 +128,8 @@ export function ContactSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[0.75fr_1.25fr]">
-          <aside className="card p-6 sm:p-7">
+        <div className="mt-10 grid min-w-0 gap-6 lg:grid-cols-[0.75fr_1.25fr]">
+          <aside className="card min-w-0 p-6 sm:p-7">
             <div className="space-y-6">
               <ContactDetail
                 icon={<IoCallOutline size={22} />}
@@ -155,7 +155,7 @@ export function ContactSection() {
             </div>
           </aside>
 
-          <div className="card p-6 sm:p-7">
+          <div className="card min-w-0 p-6 sm:p-7">
             <form noValidate onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <h3 className="text-xl font-extrabold tracking-tight">Send me a message</h3>
@@ -257,6 +257,7 @@ export function ContactSection() {
                   ref={captchaRef}
                   sitekey={WEB3FORMS_HCAPTCHA_SITE_KEY}
                   reCaptchaCompat={false}
+                  size="compact"
                   theme={theme}
                   onVerify={(token) => {
                     setCaptchaToken(token);

@@ -9,6 +9,8 @@ export type Project = {
   title: string;
   legacyId?: string;
   category?: string;
+  platform?: string;
+  language?: string;
   location?: string;
   summary?: string;
   description?: string;
@@ -67,6 +69,58 @@ Key Features:
     liveUrl: 'https://edujar-merna.vercel.app',
     githubUrl: 'https://github.com/MernaHallak',
     archived: true,
+  },
+  {
+    slug: 'dubai-group-store',
+    title: 'Dubai Group Store',
+    category: 'Laptop Storefront',
+    platform: 'Responsive Web Application',
+    language: 'Arabic (RTL)',
+    summary:
+      'An Arabic-first laptop storefront built with React, TypeScript, and Vite, featuring searchable product listings, category filters, detailed specifications, interactive image galleries, price conversion, and direct WhatsApp inquiries.',
+    overview: `Dubai Group Store is a responsive Arabic laptop storefront developed to simplify product discovery and customer inquiries.
+
+Built with React, TypeScript, Vite, and Tailwind CSS, the application connects to an external REST API to display products, categories, subcategories, pricing, and store information.
+
+Customers can search and sort available laptops, explore category-specific listings, view detailed specifications, browse product images through an interactive gallery, and compare prices displayed in US dollars and Syrian pounds.
+
+The platform also integrates WhatsApp and telephone contact flows, allowing customers to inquire directly about specific products.
+
+Its interface emphasizes RTL accessibility, responsive product grids, reusable components, lightweight animations, and a clean shopping experience across desktop and mobile devices.`,
+    status: 'Live',
+    tools: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'React Router', 'REST API'],
+    tags: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'REST API'],
+    features: [
+      'Arabic RTL Storefront — A responsive right-to-left shopping interface designed for Arabic-speaking customers.',
+      'Product Search and Sorting — Search products by name and sort results by ascending or descending price.',
+      'Category and Subcategory Browsing — Navigate organized laptop categories and narrow product listings using subcategory filters.',
+      'Detailed Product Pages — Explore laptop descriptions, specifications, prices, discounts, and category information.',
+      'Interactive Image Gallery — Browse product images through thumbnails, previous/next navigation, and image zoom.',
+      'Currency Conversion — Display USD prices alongside Syrian pound conversions based on store settings.',
+      'WhatsApp Product Inquiries — Generate product-specific WhatsApp messages to contact sellers directly.',
+      'Responsive Product Experience — Responsive grids, lazy-loaded images, reusable product cards, hover effects, and mobile-friendly layouts.',
+      'REST API Integration — Load product listings, category data, product details, and store settings through an external API.',
+    ],
+    images: [
+      {
+        src: '/images/projects/dubai-group-store/dubai-homepage.png',
+        alt: 'Dubai Group Store Arabic laptop storefront homepage',
+      },
+      {
+        src: '/images/projects/dubai-group-store/dubai-product-details.png',
+        alt: 'Dubai Group Store Arabic laptop product details page',
+      },
+      {
+        src: '/images/projects/dubai-group-store/dubai-admin-product-editor.png',
+        alt: 'Dubai Group Store administrative product editor',
+      },
+      {
+        src: '/images/projects/dubai-group-store/dubai-admin-settings.png',
+        alt: 'Dubai Group Store administrative settings screen',
+      },
+    ],
+    liveUrl: 'https://www.dubai-group.net/',
+    order: 1,
   },
   {
     slug: 'schs',
@@ -137,7 +191,7 @@ The project also implements RTL support, localized Arabic routes, SEO metadata, 
       },
     ],
     liveUrl: 'https://schs-sy.com/',
-    order: 1,
+    order: 2,
   },
   {
     slug: 'portfolio',
@@ -161,7 +215,7 @@ The project also implements RTL support, localized Arabic routes, SEO metadata, 
     ],
     liveUrl: 'merna-hallak-portfollio.vercel.app',
     githubUrl: 'https://github.com/MernaHallak',
-    order: 2,
+    order: 3,
   },
   {
     slug: 'products',
