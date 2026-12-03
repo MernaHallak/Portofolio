@@ -41,8 +41,8 @@ export function HeroSection() {
                 Contact <FiMail aria-hidden="true" />
               </Link>
               <a
-                href="/resume/Merna%20Resume.pdf"
-                download="Merna_CV.pdf"
+                href="/resume/Merna-Resume-2026.pdf"
+                download="Merna-Hallak-Resume.pdf"
                 className="text-link inline-flex min-h-11 items-center gap-1.5 px-2 text-sm"
               >
                 Download CV <FiDownload aria-hidden="true" />

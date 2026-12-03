@@ -11,7 +11,7 @@ export function sortProjects(items: readonly Project[]): Project[] {
 }
 
 export function isPublicProject(project: Project): boolean {
-  return !project.archived;
+  return project.visible !== false && !project.archived;
 }
 
 export function getProjects(): readonly Project[] {

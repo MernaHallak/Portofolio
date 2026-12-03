@@ -34,7 +34,11 @@ export function Footer() {
               <span aria-hidden="true" className="text-line">
                 /
               </span>
-              <a href="/resume/Merna%20Resume.pdf" className="text-link">
+              <a
+                href="/resume/Merna-Resume-2026.pdf"
+                download="Merna-Hallak-Resume.pdf"
+                className="text-link"
+              >
                 Download CV
               </a>
             </div>

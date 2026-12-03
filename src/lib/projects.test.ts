@@ -6,6 +6,7 @@ import {
   getFeaturedProjects,
   getProjects,
   getRelatedProjects,
+  isPublicProject,
 } from './projects';
 import { normalizeExternalUrl } from './urls';
 
@@ -58,18 +59,23 @@ describe('project catalog', () => {
       'products',
     ]);
     expect(getProjects().map((project) => project.slug)).toEqual([
+      'pixel-store',
+      'codeflex',
       'dubai-group-store',
       'schs',
       'portfolio',
     ]);
     expect(getFeaturedProjects().map((project) => project.slug)).toEqual([
+      'pixel-store',
+      'codeflex',
       'dubai-group-store',
       'schs',
       'portfolio',
     ]);
-    expect(getRelatedProjects('dubai-group-store').map((project) => project.slug)).toEqual([
+    expect(getRelatedProjects('pixel-store').map((project) => project.slug)).toEqual([
+      'codeflex',
+      'dubai-group-store',
       'schs',
-      'portfolio',
     ]);
 
     archivedProjects.forEach((project) => {
@@ -79,7 +85,60 @@ describe('project catalog', () => {
     });
   });
 
-  it('includes Dubai Group Store as the first public project with its complete gallery', () => {
+  it('supports hiding a project without changing its id or order', () => {
+    const pixelStore = projects.find((project) => project.slug === 'pixel-store');
+
+    expect(pixelStore).toBeDefined();
+    if (!pixelStore) return;
+
+    expect(isPublicProject({ ...pixelStore, visible: false })).toBe(false);
+    expect(pixelStore.order).toBe(1);
+    expect(pixelStore.legacyId).toBeUndefined();
+  });
+
+  it('includes CodeFlex as the first public project with its complete gallery', () => {
+    const codeflex = getProjectBySlug('codeflex');
+
+    expect(codeflex).toMatchObject({
+      title: 'CodeFlex',
+      category: 'Full-Stack Computer Retail Platform',
+      platform: 'Responsive Web Application',
+      language: 'Arabic (RTL) / English (LTR)',
+      githubUrl: 'https://github.com/mohammad3310033-eng/code-flex',
+    });
+    expect(codeflex?.liveUrl).toBeUndefined();
+    expect(codeflex?.date).toBeUndefined();
+    expect(codeflex?.images?.map((image) => image.src)).toEqual([
+      '/images/projects/codeflex/codeflex-arabic-homepage.png',
+      '/images/projects/codeflex/codeflex-product-catalog-filters.png',
+      '/images/projects/codeflex/codeflex-product-details.png',
+      '/images/projects/codeflex/codeflex-storefront-products.png',
+    ]);
+  });
+
+  it('includes Pixel Store as the first public project with its complete gallery', () => {
+    const pixelStore = getProjectBySlug('pixel-store');
+
+    expect(pixelStore).toMatchObject({
+      title: 'Pixel Store',
+      category: 'Full-Stack Electronics Platform',
+      platform: 'Responsive Web Application',
+      language: 'Arabic (RTL) / English (LTR)',
+      status: 'Completed',
+    });
+    expect(pixelStore?.liveUrl).toBeUndefined();
+    expect(pixelStore?.githubUrl).toBeUndefined();
+    expect(pixelStore?.date).toBeUndefined();
+    expect(pixelStore?.images?.map((image) => image.src)).toEqual([
+      '/images/projects/pixel-store/pixel-store-homepage.png',
+      '/images/projects/pixel-store/pixel-store-product-catalog.png',
+      '/images/projects/pixel-store/pixel-store-product-details.png',
+      '/images/projects/pixel-store/pixel-store-services.png',
+      '/images/projects/pixel-store/pixel-store-category.png',
+    ]);
+  });
+
+  it('keeps Dubai Group Store as the second public project with its complete gallery', () => {
     const dubaiGroupStore = getProjectBySlug('dubai-group-store');
 
     expect(dubaiGroupStore).toMatchObject({
