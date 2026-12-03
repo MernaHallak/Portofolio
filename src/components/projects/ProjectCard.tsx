@@ -60,7 +60,7 @@ export function ProjectCard({ project }: { project: Project }) {
           <p className="mt-5 text-sm font-bold text-accent">{project.summary}</p>
         ) : null}
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line pt-5">
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line pt-5">
           <Link href={`/project/${project.slug}`} className="text-link">
             View project
           </Link>
