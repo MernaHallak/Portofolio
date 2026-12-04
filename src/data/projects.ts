@@ -99,6 +99,7 @@ The project combines professional UI/UX design, responsive development, and full
         alt: 'Pixel Store electronics category interface',
       },
     ],
+    liveUrl: "https://pixelstoreonline.com",
     order: 2,
   },
   {
@@ -214,7 +215,8 @@ It also features first-party analytics, Cloudinary media management, localized r
         alt: 'CodeFlex Arabic storefront product showcase',
       },
     ],
-    githubUrl: 'https://github.com/mohammad3310033-eng/code-flex',
+    // githubUrl: 'https://github.com/mohammad3310033-eng/code-flex',
+    liveUrl: 'https://code-flex.com',
     order: 3,
   },
   {

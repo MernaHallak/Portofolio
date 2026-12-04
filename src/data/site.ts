@@ -7,9 +7,9 @@ export const navigationItems = [
 ] as const;
 
 export const skillGroups = [
-  { id: 'primary', title: 'Primary Stack' },
+  { id: 'primary', title: 'Frontend' },
   { id: 'architecture', title: 'Frontend Architecture & Forms' },
-  { id: 'services', title: 'APIs & Services' },
+  { id: 'services', title: 'Backend & APIs' },
   { id: 'design', title: 'Design & UI' },
   { id: 'delivery', title: 'Tools & Delivery' },
 ] as const;
@@ -20,7 +20,15 @@ export type SkillIconKey =
   | 'react'
   | 'nextjs'
   | 'javascript'
+  | 'html'
   | 'tailwind'
+  | 'node'
+  | 'express'
+  | 'postgresql'
+  | 'prisma'
+  | 'neon'
+  | 'serverless'
+  | 'responsive'
   | 'rest'
   | 'context'
   | 'axios'
@@ -68,6 +76,13 @@ export const skills = [
     prominence: 'featured',
   },
   {
+    id: 'html',
+    name: 'HTML',
+    group: 'primary',
+    icon: 'html',
+    prominence: 'medium',
+  },
+  {
     id: 'tailwind-css',
     name: 'Tailwind CSS',
     group: 'primary',
@@ -75,8 +90,64 @@ export const skills = [
     prominence: 'featured',
   },
   {
+    id: 'vite',
+    name: 'Vite',
+    group: 'primary',
+    icon: 'vite',
+    prominence: 'medium',
+  },
+  {
+    id: 'responsive-design',
+    name: 'Responsive Design',
+    group: 'primary',
+    icon: 'responsive',
+    prominence: 'medium',
+  },
+  {
+    id: 'nodejs',
+    name: 'Node.js',
+    group: 'services',
+    icon: 'node',
+    prominence: 'medium',
+  },
+  {
+    id: 'expressjs',
+    name: 'Express.js',
+    group: 'services',
+    icon: 'express',
+    prominence: 'supporting',
+  },
+  {
+    id: 'serverless-apis',
+    name: 'Serverless APIs',
+    group: 'services',
+    icon: 'serverless',
+    prominence: 'medium',
+  },
+  {
+    id: 'prisma-orm',
+    name: 'Prisma ORM',
+    group: 'services',
+    icon: 'prisma',
+    prominence: 'medium',
+  },
+  {
+    id: 'postgresql',
+    name: 'PostgreSQL',
+    group: 'services',
+    icon: 'postgresql',
+    prominence: 'medium',
+  },
+  {
+    id: 'neon',
+    name: 'Neon',
+    group: 'services',
+    icon: 'neon',
+    prominence: 'supporting',
+  },
+  {
     id: 'rest-apis',
-    name: 'REST APIs',
+    name: 'RESTful APIs',
     group: 'services',
     icon: 'rest',
     prominence: 'medium',
@@ -166,13 +237,6 @@ export const skills = [
     prominence: 'supporting',
   },
   {
-    id: 'vite',
-    name: 'Vite',
-    group: 'delivery',
-    icon: 'vite',
-    prominence: 'medium',
-  },
-  {
     id: 'vercel',
     name: 'Vercel',
     group: 'delivery',
@@ -183,30 +247,37 @@ export const skills = [
 
 export const site = {
   name: 'Merna Hallak',
-  title: 'Merna Hallak | Frontend Developer',
+  title: 'Merna Hallak | Next.js / React.js Frontend Developer',
   url: 'https://merna-hallak-portfollio.vercel.app',
   hero: {
-    role: 'Frontend Developer',
+    role: 'Next.js / React.js Frontend Developer',
     greeting: 'Hi, I’m',
     description:
-      'I build responsive web interfaces with React, Next.js, and Tailwind CSS, turning product requirements into clear, accessible experiences.',
+      'I build production-ready web applications with Next.js and React, combining responsive interfaces, RESTful API integration, and hands-on full-stack delivery.',
     skillIds: ['react', 'nextjs', 'tailwind-css', 'rest-apis'],
     availability: 'Available for opportunities',
   },
   about: {
     description:
-      'I’m a Frontend Developer and Computer and Automation Engineering graduate. I build responsive websites with React, Next.js, and Tailwind CSS, and support practical delivery work from interface updates to deployment.',
+      'I’m a Next.js / React.js Frontend Developer and Computer Engineering and Automation Systems graduate. I build production-ready responsive applications and support full-stack delivery with RESTful APIs, Prisma, PostgreSQL, serverless routes, and deployment maintenance.',
   },
   experience: {
     items: [
       {
         type: 'experience',
-        title: 'Frontend Developer',
-        organization: 'Freelancer',
-        period: '10/2025 – Present',
+        title: 'Full Stack Developer (Freelance)',
+        organization: 'Freelancer | Local businesses and outsourcing companies',
+        period: 'October 2025 – Present',
+        link: {
+          label: 'Qualiflow Labs',
+          href: 'https://www.qualiflow-labs.com/',
+        },
         highlights: [
-          'Develop responsive and professional e-commerce websites for local and outsourcing companies using Next.js, React, and Tailwind CSS.',
-          'Handle practical frontend work such as UI updates, domain setup, deployment support, and website improvements.',
+          'Develop responsive, production-ready e-commerce websites and web applications using Next.js, React.js, Tailwind CSS, and shadcn/ui.',
+          'Contribute to both frontend and backend development across multiple Qualiflow Labs projects, including full-stack Next.js applications with Prisma ORM and Neon PostgreSQL, as well as serverless API implementations.',
+          'Develop and integrate RESTful APIs, work with database models and queries, and connect backend services to reusable frontend components and application flows.',
+          'Own medium-to-large frontend project scopes end-to-end, manage development tasks and priorities, and coordinate with stakeholders from requirements through testing and delivery.',
+          'Handle production updates, domain setup, Vercel deployments, issue resolution, and post-launch improvements to performance, usability, and functionality.',
         ],
       },
       {
@@ -222,16 +293,16 @@ export const site = {
       },
       {
         type: 'education',
-        title: 'Bachelor of Computer and Automation Engineering',
+        title: 'Computer Engineering and Automation Systems',
         organization: 'Damascus University',
-        period: '02/09/2020 – 15/07/2025',
+        period: 'September 2020 – July 2025',
         highlights: [
-          'Built foundations in software development, problem-solving, systems, and engineering principles.',
+          'Damascus, Syria. Built foundations in software development, problem-solving, systems, and engineering principles.',
         ],
       },
     ],
     values:
-      'I value clear component structure, responsive behavior, accessible interactions, and careful delivery across screen sizes.',
+      'I value clear component structure, responsive behavior, accessible interactions, and dependable full-stack delivery across screen sizes.',
   },
   contact: {
     phone: '+963 997 224 089',

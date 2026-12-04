@@ -1,12 +1,10 @@
 'use client';
 
 import { useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
-import HCaptcha, { type HCaptcha as HCaptchaInstance } from '@hcaptcha/react-hcaptcha';
 import { CiLocationOn } from 'react-icons/ci';
 import { IoCallOutline } from 'react-icons/io5';
 import { MdOutlineMailOutline } from 'react-icons/md';
 import { site } from '../../data/site';
-import { useTheme } from '../../providers/ThemeProvider';
 import {
   emptyContactForm,
   normalizeContactForm,
@@ -17,7 +15,6 @@ import {
 
 type FieldName = keyof ContactFormValues;
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-const WEB3FORMS_HCAPTCHA_SITE_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
 const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
 
 type Web3FormsResponse = {
@@ -25,15 +22,12 @@ type Web3FormsResponse = {
 };
 
 export function ContactSection() {
-  const { theme } = useTheme();
   const [values, setValues] = useState<ContactFormValues>(emptyContactForm);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [honeypot, setHoneypot] = useState('');
-  const [captchaToken, setCaptchaToken] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const fieldRefs = useRef<Partial<Record<FieldName, HTMLInputElement | HTMLTextAreaElement>>>({});
-  const captchaRef = useRef<HCaptchaInstance>(null);
 
   function handleChange(event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = event.target;
@@ -63,12 +57,6 @@ export function ContactSection() {
       return;
     }
 
-    if (!captchaToken) {
-      setErrors({ form: 'Please complete the hCaptcha verification before sending your message.' });
-      setStatusMessage('Please complete the hCaptcha verification before sending your message.');
-      return;
-    }
-
     setIsSending(true);
     setStatusMessage('Sending…');
 
@@ -82,7 +70,7 @@ export function ContactSection() {
       formData.append('replyto', submittedValues.email);
       formData.append('phone', submittedValues.phone);
       formData.append('message', submittedValues.message);
-      formData.append('h-captcha-response', captchaToken);
+      formData.append('botcheck', submittedValues.website);
 
       const response = await fetch(WEB3FORMS_ENDPOINT, {
         method: 'POST',
@@ -97,8 +85,6 @@ export function ContactSection() {
 
       setValues(emptyContactForm);
       setHoneypot('');
-      setCaptchaToken('');
-      captchaRef.current?.resetCaptcha();
       setErrors({});
       setStatusMessage('Message sent successfully. I’ll get back to you soon.');
     } catch {
@@ -117,7 +103,7 @@ export function ContactSection() {
     }`;
 
   return (
-    <section id="contact" className="border-t border-line bg-surface">
+    <section id="contact" className="scroll-mt-24 border-t border-line bg-surface">
       <div className="section">
         <div className="text-center md:text-left">
           <p className="section-kicker">Contact</p>
@@ -128,34 +114,36 @@ export function ContactSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid min-w-0 gap-6 lg:grid-cols-[0.75fr_1.25fr]">
-          <aside className="card min-w-0 p-6 sm:p-7">
-            <div className="space-y-6">
-              <ContactDetail
-                icon={<IoCallOutline size={22} />}
-                label="Phone"
-                value={site.contact.phone}
-                href={`tel:${site.contact.phone.replace(/\s/g, '')}`}
-              />
-              <ContactDetail
-                icon={<MdOutlineMailOutline size={22} />}
-                label="Email"
-                value={site.contact.email}
-                href={`mailto:${site.contact.email}`}
-              />
-              <ContactDetail
-                icon={<CiLocationOn size={22} />}
-                label="Location"
-                value={site.contact.location}
-              />
-            </div>
-            <div className="mt-7 border-t border-line pt-6">
-              <p className="font-extrabold">Helpful context</p>
-              <p className="mt-2 text-sm leading-6 text-muted">{site.contact.tip}</p>
+        <div className="mt-10 grid min-w-0 items-stretch gap-6 lg:grid-cols-[0.75fr_1.25fr]">
+          <aside className="card h-full min-w-0 p-6 sm:p-7">
+            <div className="lg:sticky lg:top-28">
+              <div className="space-y-6">
+                <ContactDetail
+                  icon={<IoCallOutline size={22} />}
+                  label="Phone"
+                  value={site.contact.phone}
+                  href={`tel:${site.contact.phone.replace(/\s/g, '')}`}
+                />
+                <ContactDetail
+                  icon={<MdOutlineMailOutline size={22} />}
+                  label="Email"
+                  value={site.contact.email}
+                  href={`mailto:${site.contact.email}`}
+                />
+                <ContactDetail
+                  icon={<CiLocationOn size={22} />}
+                  label="Location"
+                  value={site.contact.location}
+                />
+              </div>
+              <div className="mt-7 border-t border-line pt-6">
+                <p className="font-extrabold">Helpful context</p>
+                <p className="mt-2 text-sm leading-6 text-muted">{site.contact.tip}</p>
+              </div>
             </div>
           </aside>
 
-          <div className="card min-w-0 p-6 sm:p-7">
+          <div className="card h-full min-w-0 p-6 sm:p-7">
             <form noValidate onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <h3 className="text-xl font-extrabold tracking-tight">Send me a message</h3>
@@ -169,14 +157,12 @@ export function ContactSection() {
                 aria-hidden="true"
                 className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
               >
-                <label htmlFor="contact-website">Website</label>
                 <input
-                  id="contact-website"
-                  name="website"
-                  type="text"
-                  value={honeypot}
-                  onChange={(event) => setHoneypot(event.target.value)}
-                  autoComplete="off"
+                  id="contact-botcheck"
+                  name="botcheck"
+                  type="checkbox"
+                  checked={Boolean(honeypot)}
+                  onChange={(event) => setHoneypot(event.target.checked ? 'true' : '')}
                   tabIndex={-1}
                 />
               </div>
@@ -250,34 +236,6 @@ export function ContactSection() {
                   className={`${fieldClass(Boolean(errors.message))} resize-y`}
                 />
               </FormField>
-
-              <div>
-                <p className="mb-2 text-sm font-extrabold">Security check</p>
-                <HCaptcha
-                  ref={captchaRef}
-                  sitekey={WEB3FORMS_HCAPTCHA_SITE_KEY}
-                  reCaptchaCompat={false}
-                  size="compact"
-                  theme={theme}
-                  onVerify={(token) => {
-                    setCaptchaToken(token);
-                    setErrors((currentErrors) => ({ ...currentErrors, form: undefined }));
-                    setStatusMessage('');
-                  }}
-                  onExpire={() => {
-                    setCaptchaToken('');
-                    setErrors({
-                      form: 'The hCaptcha verification expired. Please complete it again.',
-                    });
-                  }}
-                  onError={() => {
-                    setCaptchaToken('');
-                    setErrors({
-                      form: 'hCaptcha could not load. Please refresh the page and try again.',
-                    });
-                  }}
-                />
-              </div>
 
               <div className="flex flex-wrap items-center gap-4">
                 <button type="submit" className="btn-primary" disabled={isSending}>

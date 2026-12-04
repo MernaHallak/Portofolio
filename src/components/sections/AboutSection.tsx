@@ -26,7 +26,8 @@ export function AboutSection() {
               </h3>
             </div>
             <p className="max-w-sm text-sm leading-6 text-muted">
-              A focused stack for responsive interfaces, API integration, and dependable delivery.
+              A focused stack for responsive interfaces, full-stack API integration, and dependable
+              delivery.
             </p>
           </div>
 
